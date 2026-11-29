@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <img className="foot-logo" src="/assets/mk-logo-main-nav.png" alt="MK Creatives" />
+        <img className="foot-logo" src={`${import.meta.env.BASE_URL}assets/mk-logo-main-nav.png`} alt="MK Creatives" />
         <div className="foot-social">
           <a href={contact.instagramUrl} target="_blank" rel="noopener" aria-label="Instagram"><InstagramIcon /></a>
           <a href={`mailto:${contact.email}`} aria-label="Email"><MailIcon /></a>
