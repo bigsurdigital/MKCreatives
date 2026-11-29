@@ -33,7 +33,7 @@ export const decks = [
       'Weddings, receptions & private parties',
       'Custom playlists & live requests',
       'Professional sound & lighting setup',
-      'MC & event flow coordination',
+      'Event flow coordination',
     ],
   },
   {
@@ -49,7 +49,7 @@ export const decks = [
       'Music videos & performance recaps',
       'Brand, promo & social content',
       'Highlight reels & short-form edits',
-      'Color grading & polished delivery',
+      'Professional editting & polished delivery',
     ],
   },
 ];

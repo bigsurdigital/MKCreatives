@@ -14,8 +14,8 @@ export default function Hero() {
         {/* Spinning vinyl logo: the disc turns, the lettering stays still */}
         <h1 className="hero-disc">
           <span className="sr-only">{hero.srTitle}</span>
-          <img className="disc-spin" src={`${import.meta.env.BASE_URL}assets/mk-disc.webp`} alt="" aria-hidden="true" />
-          <img className="disc-text" src={`${import.meta.env.BASE_URL}assets/mk-disc-text.webp`} alt="" aria-hidden="true" />
+          <img className="disc-spin" src={`${import.meta.env.BASE_URL}assets/markelly-disc.webp`} alt="" aria-hidden="true" />
+          <img className="disc-text" src={`${import.meta.env.BASE_URL}assets/markelly-text.webp`} alt="" aria-hidden="true" />
         </h1>
         <p className="tag">
           {hero.tagline.toUpperCase()}

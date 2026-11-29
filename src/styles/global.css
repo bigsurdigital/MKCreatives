@@ -120,7 +120,7 @@ header.nav.scrolled{
   font-size:clamp(.95rem,1.6vw,1.08rem);
 }
 /* Spinning vinyl logo: the disc turns, the lettering stays still */
-.hero h1.hero-disc{position:relative;width:min(264px,47vw,33vh);aspect-ratio:1;margin:0 auto;font-size:0;line-height:0;
+.hero h1.hero-disc{position:relative;width:min(360px,66vw,44vh);aspect-ratio:1;margin:0 auto;font-size:0;line-height:0;
   filter:drop-shadow(0 24px 60px rgba(0,0,0,.75));animation:rise 1.1s ease both}
 .hero-disc img{position:absolute;inset:0;width:100%;height:100%}
 .disc-spin{animation:disc-spin 22s linear infinite;will-change:transform}
@@ -337,7 +337,7 @@ form.book .btn{width:100%;justify-content:center;margin-top:6px}
 
 /* ---------- FOOTER ---------- */
 footer{border-top:1px solid var(--line);padding:44px 0 40px;text-align:center;background:var(--black)}
-.foot-logo{width:150px;margin:0 auto 18px;opacity:.9}
+.foot-logo{width:170px;margin:0 auto 18px;opacity:.9}
 .foot-social{display:flex;gap:18px;justify-content:center;margin:18px 0 22px}
 .foot-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);transition:all .3s}
 .foot-social a:hover{background:var(--gold);color:#120d02;transform:translateY(-3px)}

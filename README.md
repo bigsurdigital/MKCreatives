@@ -23,7 +23,7 @@ npm run preview  # serve the production build locally
 
 ```
 index.html               Page shell: title, fonts, favicon
-public/assets/           Video, poster, logo images (served as /assets/...)
+public/assets/           Video, poster, Markelly logo layers & icons
 src/
   main.jsx               Entry point
   App.jsx                Puts the page sections together
