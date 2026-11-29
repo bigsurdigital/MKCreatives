@@ -8,7 +8,6 @@ export default function Footer() {
         <img className="foot-logo" src={`${import.meta.env.BASE_URL}assets/mk-logo-main-nav.png`} alt="MK Creatives" />
         <div className="foot-social">
           <a href={contact.instagramUrl} target="_blank" rel="noopener" aria-label="Instagram"><InstagramIcon /></a>
-          <a href={`mailto:${contact.email}`} aria-label="Email"><MailIcon /></a>
         </div>
         <p className="copy">
           &copy; {new Date().getFullYear()} <b>MK CREATIVES</b> — DJ &amp; Videography. All rights reserved.

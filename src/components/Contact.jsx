@@ -68,10 +68,6 @@ export default function Contact() {
               <span className="ic"><InstagramIcon color="#e7c45e" /></span>
               <span><span className="lbl">Instagram</span><br /><span className="val">@{contact.instagramHandle}</span></span>
             </a>
-            <a className="cm" href={`mailto:${contact.email}`}>
-              <span className="ic"><MailIcon color="#e7c45e" /></span>
-              <span><span className="lbl">Email</span><br /><span className="val">{contact.email}</span></span>
-            </a>
           </div>
         </div>
 
