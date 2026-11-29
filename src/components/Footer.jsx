@@ -1,0 +1,19 @@
+import { contact } from '../data/site.jsx';
+import { InstagramIcon, MailIcon } from './Icons.jsx';
+
+export default function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <img className="foot-logo" src="/assets/mk-logo-main-nav.png" alt="MK Creatives" />
+        <div className="foot-social">
+          <a href={contact.instagramUrl} target="_blank" rel="noopener" aria-label="Instagram"><InstagramIcon /></a>
+          <a href={`mailto:${contact.email}`} aria-label="Email"><MailIcon /></a>
+        </div>
+        <p className="copy">
+          &copy; {new Date().getFullYear()} <b>MK CREATIVES</b> — DJ &amp; Videography. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}
