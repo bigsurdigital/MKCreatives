@@ -1,0 +1,95 @@
+/* ---------- DJ CMS (only loaded on #/admin) ---------- */
+.adm-center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:var(--muted)}
+.adm-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;box-shadow:var(--shadow);color:#efe9e0}
+.adm-card p{margin:10px 0 18px;color:var(--muted)}
+.adm-card code{color:var(--gold-soft);font-size:.85em}
+.adm-title{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.08em;font-weight:400;font-size:2rem;color:var(--gold);line-height:1}
+.adm-login .adm-title{margin-bottom:22px}
+.adm-full{width:100%;margin-top:6px}
+.adm-link{display:inline-block;margin-top:18px;font-size:.78rem;color:var(--muted)}
+.adm-link:hover{color:var(--gold)}
+
+.adm{min-height:100vh}
+.adm-top{border-bottom:1px solid var(--line);background:rgba(7,5,5,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.adm-top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.adm-top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-user{font-size:.78rem;color:var(--muted)}
+.adm-main{padding-top:28px;padding-bottom:80px}
+
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:#efe9e0;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 14px;font:500 .78rem 'Montserrat',sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.adm-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.adm-btn:disabled{opacity:.5;cursor:default}
+.adm-btn.is-approve{border-color:rgba(74,197,120,.5);color:#7fe0a3}
+.adm-btn.is-approve:hover:not(:disabled){background:rgba(74,197,120,.12);color:#9ff0bb;border-color:#4ac578}
+.adm-btn.is-deny{border-color:rgba(225,29,42,.5);color:#ff8a92}
+.adm-btn.is-deny:hover:not(:disabled){background:rgba(225,29,42,.12);color:#ffb0b5;border-color:var(--red-2)}
+.adm-btn.is-ghost-danger{border-color:transparent;color:var(--muted)}
+.adm-btn.is-ghost-danger:hover:not(:disabled){color:#ff8a92;border-color:transparent}
+.adm-btn.is-danger{background:var(--red);border-color:var(--red);color:#fff}
+.adm-btn.is-danger:hover:not(:disabled){background:var(--red-2);color:#fff;border-color:var(--red-2)}
+.adm .btn{font-size:1rem;padding:10px 22px}
+
+.adm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.adm-toolbar-right{display:flex;gap:10px;align-items:center}
+.adm-tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.adm-tabs button{background:none;border:0;color:var(--muted);font:600 .78rem 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.adm-tabs button.on{background:rgba(231,196,94,.12);color:var(--gold)}
+.adm-count{background:var(--red);color:#fff;border-radius:999px;font-size:.68rem;padding:1px 7px;letter-spacing:0}
+
+.adm-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.adm-chip{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:500 .78rem 'Montserrat',sans-serif;cursor:pointer}
+.adm-chip span{opacity:.7;margin-left:4px}
+.adm-chip.on{border-color:var(--gold);color:var(--gold)}
+
+.adm-error{background:rgba(200,18,31,.12);border:1px solid rgba(225,29,42,.4);color:#ffb0b5;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:.85rem}
+.adm-empty{color:var(--muted);font-size:.9rem;padding:24px 0}
+
+.adm-list{display:grid;gap:14px}
+.adm-booking{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:18px 20px}
+.adm-booking.is-approved{border-left-color:#4ac578}
+.adm-booking.is-denied{border-left-color:var(--red);opacity:.85}
+.adm-modal .adm-booking{border:0;background:none;padding:0}
+.adm-booking-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.adm-booking h3{font-size:1.05rem;font-weight:600;color:#fff}
+.adm-date{color:var(--gold-soft);font-size:.85rem}
+.adm-badge{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.adm-badge.is-pending{background:rgba(231,196,94,.14);color:var(--gold)}
+.adm-badge.is-approved{background:rgba(74,197,120,.14);color:#7fe0a3}
+.adm-badge.is-denied{background:rgba(225,29,42,.14);color:#ff8a92}
+.adm-meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin:14px 0 0;font-size:.85rem}
+.adm-meta dt{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.adm-meta dd a:hover{color:var(--gold)}
+.adm-details{margin-top:12px;white-space:pre-wrap;font-size:.9rem;color:#d7cfc2;background:rgba(255,255,255,.03);border-radius:8px;padding:10px 12px}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+.adm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow-y:auto}
+.adm-modal{width:100%;max-width:620px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.adm-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.adm-modal-head h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.08em;color:var(--gold);font-size:1.6rem}
+.adm-x{background:none;border:0;color:var(--muted);font-size:1.8rem;line-height:1;cursor:pointer}
+.adm-x:hover{color:#fff}
+
+.adm-cal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.adm-cal-head h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.08em;font-size:1.7rem;color:#fff;min-width:200px;text-align:center}
+.adm-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line);gap:1px}
+.adm-cal-wd{background:var(--ink);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:8px;text-align:center}
+.adm-cal-cell{background:var(--panel);min-height:96px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.adm-cal-cell.is-empty{background:var(--ink)}
+.adm-cal-num{font-size:.75rem;color:var(--muted)}
+.adm-cal-cell.is-today .adm-cal-num{color:#1a1200;background:var(--gold);border-radius:999px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.adm-cal-chip{background:rgba(74,197,120,.16);border:0;border-left:2px solid #4ac578;color:#c9f5d8;font:500 .72rem 'Montserrat',sans-serif;text-align:left;padding:3px 6px;border-radius:4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-cal-chip:hover{background:rgba(74,197,120,.3)}
+.adm-sub{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px}
+.adm-cal-list{list-style:none;display:grid;gap:6px}
+.adm-cal-list button{background:var(--panel);border:1px solid var(--line);color:#efe9e0;border-radius:8px;padding:10px 14px;width:100%;text-align:left;font:500 .88rem 'Montserrat',sans-serif;cursor:pointer}
+.adm-cal-list button:hover{border-color:var(--gold)}
+.adm-cal-list .adm-date{margin-right:10px}
+
+@media (max-width:640px){
+  .adm-cal-cell{min-height:56px;padding:4px}
+  .adm-cal-chip{font-size:0;padding:0;height:6px;border-left:0;background:#4ac578}
+  .adm-cal-head h2{min-width:0;flex:1;font-size:1.3rem}
+  .adm-user{display:none}
+  .adm-new{width:100%}
+  .adm-toolbar-right{width:100%}
+}

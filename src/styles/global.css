@@ -397,3 +397,10 @@ footer .copy b{color:var(--gold);font-family:'Bebas Neue',Impact,sans-serif;lett
 .hero p.tag .tag-loc{display:block;margin-top:8px;font-family:'Montserrat',sans-serif;font-weight:300;
   font-size:clamp(.8rem,1.2vw,.95rem);letter-spacing:.32em;text-transform:uppercase;color:#d9cfbf}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* Honeypot field for spam bots (kept off-screen, not display:none) */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Small "Admin login" link under the copyright line */
+footer .foot-admin{display:inline-block;margin-top:10px;font-size:.66rem;letter-spacing:.08em;color:var(--muted);opacity:.6;transition:opacity .2s,color .2s}
+footer .foot-admin:hover{opacity:1;color:var(--gold)}
+.turnstile{display:flex;justify-content:center;min-height:65px;margin:4px 0 18px}

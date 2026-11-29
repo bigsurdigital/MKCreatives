@@ -13,6 +13,7 @@ export default function Footer() {
         <p className="copy">
           &copy; {new Date().getFullYear()} <b>MK CREATIVES</b> — DJ &amp; Videography. All rights reserved.
         </p>
+        <a href="#/admin" className="foot-admin">Admin login</a>
       </div>
     </footer>
   );

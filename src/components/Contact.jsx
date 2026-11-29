@@ -1,14 +1,18 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { booking, contact } from '../data/site.jsx';
-import { submitBooking } from '../lib/bookings.js';
+import { submitBooking, turnstileSiteKey } from '../lib/bookings.js';
+import Turnstile from './Turnstile.jsx';
 import { InstagramIcon, MailIcon } from './Icons.jsx';
 
-const empty = { name: '', email: '', phone: '', date: '', details: '' };
+const empty = { name: '', email: '', phone: '', date: '', details: '', website: '' };
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export default function Contact() {
   const [form, setForm] = useState(empty);
   const [note, setNote] = useState(null); // { text, ok }
   const [sending, setSending] = useState(false);
+  const [token, setToken] = useState('');
+  const turnstile = useRef(null);
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -19,15 +23,37 @@ export default function Contact() {
       setNote({ text: 'Please add your name and email so I can reply.', ok: false });
       return;
     }
+    if (!EMAIL_RE.test(data.email)) {
+      setNote({ text: 'That email address doesn\'t look right. Please check it.', ok: false });
+      return;
+    }
+    // Hidden "website" field: real people never see it, spam bots fill it in.
+    if (data.website) {
+      setForm(empty);
+      setNote({ text: 'Thanks! Your request was sent.', ok: true });
+      return;
+    }
+    delete data.website;
+    if (turnstileSiteKey && !token) {
+      setNote({ text: 'Please wait for the security check below to finish, then send again.', ok: false });
+      return;
+    }
     setSending(true);
     try {
-      await submitBooking(data);
-      setNote({ text: `Opening your email app… if nothing happens, email ${contact.email} directly.`, ok: true });
+      const mode = await submitBooking({ ...data, turnstileToken: token });
+      if (mode === 'saved') {
+        setForm(empty);
+        setNote({ text: `Thanks, ${data.name}! Your request was sent. I'll get back to you soon.`, ok: true });
+      } else {
+        setNote({ text: `Opening your email app… if nothing happens, email ${contact.email} directly.`, ok: true });
+      }
     } catch (err) {
       console.error(err);
-      setNote({ text: `Something went wrong. Please email ${contact.email} directly.`, ok: false });
+      setNote({ text: err.friendly || `Something went wrong. Please email ${contact.email} directly.`, ok: false });
     } finally {
       setSending(false);
+      // Turnstile tokens work once; get a fresh one for the next send.
+      turnstile.current?.reset();
     }
   }
 
@@ -53,17 +79,17 @@ export default function Contact() {
           <div className="field row">
             <div>
               <label htmlFor="name">Name</label>
-              <input id="name" name="name" type="text" placeholder="Your name" required value={form.name} onChange={update} />
+              <input id="name" name="name" type="text" placeholder="Your name" maxLength={120} required value={form.name} onChange={update} />
             </div>
             <div>
               <label htmlFor="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="you@email.com" required value={form.email} onChange={update} />
+              <input id="email" name="email" type="email" placeholder="you@email.com" maxLength={254} required value={form.email} onChange={update} />
             </div>
           </div>
           <div className="field row">
             <div>
               <label htmlFor="phone">Phone Number</label>
-              <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(831) 555-0123" value={form.phone} onChange={update} />
+              <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(831) 555-0123" maxLength={40} value={form.phone} onChange={update} />
             </div>
             <div>
               <label htmlFor="date">Event Date</label>
@@ -72,9 +98,14 @@ export default function Contact() {
           </div>
           <div className="field">
             <label htmlFor="details">Event Details</label>
-            <textarea id="details" name="details" placeholder="Type of event, location, vibe you're going for…" value={form.details} onChange={update} />
+            <textarea id="details" name="details" placeholder="Type of event, location, vibe you're going for…" maxLength={4000} value={form.details} onChange={update} />
           </div>
-          <button type="submit" className="btn btn-gold" disabled={sending}>Send Booking Request</button>
+          <div className="hp" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={update} />
+          </div>
+          {turnstileSiteKey && <Turnstile ref={turnstile} siteKey={turnstileSiteKey} onToken={setToken} />}
+          <button type="submit" className="btn btn-gold" disabled={sending}>{sending ? 'Sending…' : 'Send Booking Request'}</button>
           {note && <p className={`form-note${note.ok ? ' ok' : ''}`} role="status">{note.text}</p>}
         </form>
       </div>

@@ -2,7 +2,7 @@
 // When the Supabase CMS is built, this is the data that will move into the database.
 
 export const contact = {
-  email: 'booking@mkcreatives.com',
+  email: 'markhill.medalla@gmail.com',
   instagramHandle: 'mk_crv',
   instagramUrl: 'https://www.instagram.com/mk_crv/',
 };

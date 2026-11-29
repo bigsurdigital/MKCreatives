@@ -46,23 +46,22 @@ src/
 Text, service lists, email and Instagram links all live in `src/data/site.jsx`.
 Change them there and every component picks it up.
 
-## Getting ready for Supabase
+## Supabase (bookings, DJ login, emails)
 
-The plan is to store booking requests (and later the site content) in Supabase.
+Booking requests are saved in Supabase, the DJ manages them at `#/admin`
+("Admin login" link in the footer), and visitors get an emailed copy of their request.
 
-1. `npm install @supabase/supabase-js`
-2. Copy `.env.example` to `.env.local` and fill in your project URL and anon key.
-3. Create `src/lib/supabase.js`:
-   ```js
-   import { createClient } from '@supabase/supabase-js';
-   export const supabase = createClient(
-     import.meta.env.VITE_SUPABASE_URL,
-     import.meta.env.VITE_SUPABASE_ANON_KEY
-   );
-   ```
-4. Replace the body of `submitBooking()` in `src/lib/bookings.js` with an insert into a
-   `bookings` table (an example is in the comment there). The form already calls
-   that function, so nothing else has to change.
+**Setup steps: see [SUPABASE_SETUP.md](SUPABASE_SETUP.md).**
 
-Right now the form opens the visitor's email app with the booking details filled in,
-the same as the original site.
+```
+supabase/schema.sql                    Tables + security rules (run in the SQL Editor)
+supabase/rate_limit.sql                Anti-spam limits (run in the SQL Editor)
+supabase/turnstile_lockdown.sql        Run after Turnstile works: blocks direct inserts
+supabase/functions/booking-email/      Edge Function that sends the confirmation email
+supabase/functions/submit-booking/     Edge Function: checks Turnstile, then saves the booking
+src/lib/supabase.js                    Supabase client
+src/lib/bookings.js                    submitBooking() used by the Book Now form
+src/admin/                             The DJ's CMS: login, inbox, calendar, edit form
+```
+
+Until `.env.local` is filled in, the form falls back to opening the visitor's email app.
