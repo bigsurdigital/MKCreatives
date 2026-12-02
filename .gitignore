@@ -3,3 +3,7 @@ dist
 .env
 .env.local
 .DS_Store
+
+# Backend setup: kept locally, not on GitHub
+supabase/
+SUPABASE_SETUP.md
