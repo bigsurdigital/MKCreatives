@@ -7,3 +7,4 @@ dist
 # Backend setup: kept locally, not on GitHub
 supabase/
 SUPABASE_SETUP.md
+README.md
