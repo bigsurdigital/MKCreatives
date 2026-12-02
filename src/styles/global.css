@@ -245,15 +245,17 @@ header.nav.scrolled{
 
 }
 @media(max-width:860px){
-  .services.pinned .svc-grid{gap:20px;padding-top:64px}
-  .services.pinned .tt{--pd:min(190px,calc(100vw - 140px))}
+  .services.pinned .svc-grid{gap:16px;padding-top:60px}
+  .services.pinned .tt{--pd:min(165px,calc(100vw - 140px))}
   .services.pinned .tt-arm{height:calc(var(--pd)*.86)}
   .services.pinned .tt-vol{height:calc(var(--pd)*.32)}
   .services.pinned .tt-hint{display:none}
-  .services.pinned .svc-intro{margin-top:12px;font-size:.92rem}
+  .services.pinned .svc-intro{margin-top:12px}
   .services.pinned .svc-head h2::after{margin-top:12px}
-  .services.pinned .svc-reveal{gap:8px}
-  .services.pinned .svc-reveal li{font-size:.86rem}
+  .services.pinned .svc-reveal{gap:6px}
+  .services.pinned .svc-reveal li{font-size:.86rem;line-height:1.45}
+  .services.pinned .svc-reveal li::before{margin-top:6px}
+  .services.pinned .svc-body .svc-list{margin-top:10px}
 }
 @media(max-width:480px){
   .tt{padding:18px 64px 62px 18px}
