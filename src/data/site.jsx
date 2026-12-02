@@ -8,64 +8,46 @@ export const contact = {
 };
 
 export const hero = {
-  srTitle: 'MarKelly In The Mix — Professional DJ & Cinematography Services',
-  tagline: 'Professional DJ & Videography Services',
+  srTitle: 'DJ Markelly — Open-Format DJ Services in Salinas, CA',
+  tagline: 'Professional DJ Services',
   location: 'Based in Salinas, CA',
   cta: 'Book Today!',
 };
 
-export const servicesIntro = {
-  title: 'Hire Me For Your Next Event!',
-  subtitle: 'Book the DJ, the videographer, or both as a seamless package.',
-};
-
-export const decks = [
-  {
-    id: 'A',
-    channel: 'Deck A',
-    title: 'DJ Services',
-    status: 'On Air',
-    icon: 'dj',
-    description:
-      'Reading the room and building the night — clean mixing, curated crowd-movers, and pro sound that keeps the energy exactly where it should be.',
-    items: [
-      'English speaking MC/host optional',
-      'Weddings, receptions & private parties',
-      'Custom playlists & live requests',
-      'Professional sound & lighting setup',
-      'Event flow coordination',
-    ],
-  },
-  {
-    id: 'B',
-    channel: 'Deck B',
-    title: 'Videography',
-    status: 'Rolling',
-    icon: 'video',
-    description:
-      'Cinematic coverage with intention — capturing the atmosphere, the details, and the people so the story feels as alive on screen as it did in the room.',
-    items: [
-      'Event & wedding films',
-      'Music videos & performance recaps',
-      'Brand, promo & social content',
-      'Highlight reels & short-form edits',
-      'Professional editting & polished delivery',
-    ],
-  },
-];
-
-export const about = {
-  title: 'About Me',
-  paragraphs: [
-    <>MK Creatives is built on a simple idea: the sound and the visuals of an event should come from the same instinct. As both a DJ and a videographer, I get to shape how a night feels <em>and</em> how it's remembered.</>,
-    'From the first beat to the final cut, every project gets the same obsession with timing, energy, and detail. Whether it\'s a packed dance floor or a quiet moment worth immortalizing, the goal is always the same — make it unforgettable, then make it last.',
+export const services = {
+  title: 'DJ Services & Packages',
+  intro:
+    'Every event has its own vibe. My goal is to play music that people connect with and create an atmosphere everyone can enjoy.',
+  listTitle: 'Services & Equipment',
+  items: [
+    'DJ entertainment for parties and private events',
+    'Events with up to 250 guests',
+    'Open-format DJing across multiple genres and decades',
+    'Personalized music selections',
+    'Live song requests (Wi-Fi permitting)',
+    'Clean or explicit music options',
+    'Sound system',
+    'Wireless microphones for speeches and announcements',
+    'Dance floor and party lighting options',
+    'Indoor and outdoor event setups',
   ],
 };
 
 export const booking = {
-  title: 'Book Your Date',
+  title: "Let's Plan Your Event!",
   intro:
-    "Tell me about your event and what you're picturing. I'll get back to you with availability and the right package for the night.",
+    "Interested in booking or learning more about my rates and available packages? Fill out the form with your event details, and I'll get back to you with more information, availability, and pricing based on your event's needs.",
+  closing: 'I look forward to hearing from you!',
+};
+
+export const about = {
+  title: 'About Me',
+  photo: 'assets/mark-photo.webp',
+  photoAlt: 'Markell, also known as DJ Markelly, smiling',
+  paragraphs: [
+    "Hey! I'm Markell, also known as DJ Markelly. I'm an open-format DJ based in Salinas, California. One of the things I love about DJing is being able to play a little bit of everything, from old-school throwbacks to today's hits. I enjoy exploring different genres and discovering music that people can connect with.",
+    "For me, DJing is more than just playing music. It's about bringing people together, creating a good vibe, and making sure everyone has a good time. Every crowd is different, and that's what makes DJing fun for me. I'm always looking to grow, learn, and share my love for music with others.",
+  ],
 };
 
 // Privacy policy shown in the popup from the booking form and footer.

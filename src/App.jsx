@@ -28,8 +28,8 @@ function Site() {
       <main>
         <Hero />
         <Services />
-        <About />
         <Contact />
+        <About />
       </main>
       <Footer />
     </>

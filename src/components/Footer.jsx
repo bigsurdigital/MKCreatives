@@ -13,7 +13,7 @@ export default function Footer() {
           <a href={contact.instagramUrl} target="_blank" rel="noopener" aria-label="Instagram"><InstagramIcon /></a>
         </div>
         <p className="copy">
-          &copy; {new Date().getFullYear()} <b>MK CREATIVES</b> — DJ &amp; Videography. All rights reserved.
+          &copy; {new Date().getFullYear()} <b>Markelly Bookings</b> — DJ Services. All rights reserved.
           <br/>Developed and maintained by <a href="https://big-sur.digital/"><u>Big Sur Digital</u></a>
         </p>
         <div className="foot-links">

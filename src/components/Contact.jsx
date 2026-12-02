@@ -65,6 +65,7 @@ export default function Contact() {
         <div className="contact-copy reveal">
           <h2>{booking.title}</h2>
           <p>{booking.intro}</p>
+          <p className="contact-closing">{booking.closing}</p>
           <div className="contact-methods">
             <a className="cm" href={contact.instagramUrl} target="_blank" rel="noopener">
               <span className="ic"><InstagramIcon color="#e7c45e" /></span>
