@@ -404,3 +404,25 @@ footer .copy b{color:var(--gold);font-family:'Bebas Neue',Impact,sans-serif;lett
 footer .foot-admin{display:inline-block;margin-top:10px;font-size:.66rem;letter-spacing:.08em;color:var(--muted);opacity:.6;transition:opacity .2s,color .2s}
 footer .foot-admin:hover{opacity:1;color:var(--gold)}
 .turnstile{display:flex;justify-content:center;min-height:65px;margin:4px 0 18px}
+
+/* ---------- PRIVACY NOTICE + POPUP ---------- */
+.form-legal{font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+.link-btn{background:none;border:0;padding:0;font:inherit;color:var(--gold);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.link-btn:hover{color:var(--gold-soft)}
+.foot-links{display:flex;justify-content:center;align-items:baseline;gap:18px;margin-top:10px}
+.foot-links .link-btn{font-size:.66rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;opacity:.8}
+.foot-links .link-btn:hover{color:var(--gold);opacity:1}
+footer .foot-links .foot-admin{margin-top:0}
+.pp-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;animation:pp-fade .2s ease}
+.pp-modal{width:100%;max-width:620px;max-height:min(85vh,760px);display:flex;flex-direction:column;background:linear-gradient(160deg,#140f0f,#0b0808);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow)}
+.pp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pp-head h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.08em;color:var(--gold);font-size:1.8rem}
+.pp-x{background:none;border:0;color:var(--muted);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 4px}
+.pp-x:hover{color:var(--gold)}
+.pp-body{overflow-y:auto;padding-right:6px;font-size:.86rem;color:#d4cabb;font-weight:300}
+.pp-body h3{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:18px 0 6px;font-weight:600}
+.pp-body p{margin-bottom:8px}
+.pp-body a{color:var(--gold);text-decoration:underline}
+.pp-updated{font-size:.72rem;color:var(--muted)}
+.pp-ok{margin-top:18px;align-self:center}
+@keyframes pp-fade{from{opacity:0}to{opacity:1}}

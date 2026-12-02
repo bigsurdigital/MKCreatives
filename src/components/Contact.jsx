@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { booking, contact } from '../data/site.jsx';
 import { submitBooking, turnstileSiteKey } from '../lib/bookings.js';
 import Turnstile from './Turnstile.jsx';
+import PrivacyPolicy from './PrivacyPolicy.jsx';
 import { InstagramIcon, MailIcon } from './Icons.jsx';
 
 const empty = { name: '', email: '', phone: '', date: '', details: '', website: '' };
@@ -13,6 +14,7 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [token, setToken] = useState('');
   const turnstile = useRef(null);
+  const [showPolicy, setShowPolicy] = useState(false);
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -102,8 +104,14 @@ export default function Contact() {
           </div>
           {turnstileSiteKey && <Turnstile ref={turnstile} siteKey={turnstileSiteKey} onToken={setToken} />}
           <button type="submit" className="btn btn-gold" disabled={sending}>{sending ? 'Sending…' : 'Send Booking Request'}</button>
+          <p className="form-legal">
+            By sending, you agree to our{' '}
+            <button type="button" className="link-btn" onClick={() => setShowPolicy(true)}>Privacy Policy</button>.
+            {' '}Please don't include sensitive info.
+          </p>
           {note && <p className={`form-note${note.ok ? ' ok' : ''}`} role="status">{note.text}</p>}
         </form>
+        <PrivacyPolicy open={showPolicy} onClose={() => setShowPolicy(false)} />
       </div>
     </section>
   );

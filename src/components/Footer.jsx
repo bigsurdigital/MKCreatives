@@ -1,7 +1,10 @@
 import { contact } from '../data/site.jsx';
+import { useState } from 'react';
 import { InstagramIcon, MailIcon } from './Icons.jsx';
+import PrivacyPolicy from './PrivacyPolicy.jsx';
 
 export default function Footer() {
+  const [showPolicy, setShowPolicy] = useState(false);
   return (
     <footer>
       <div className="wrap">
@@ -13,7 +16,11 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} <b>MK CREATIVES</b> — DJ &amp; Videography. All rights reserved.
           <br/>Developed and maintained by <a href="https://big-sur.digital/"><u>Big Sur Digital</u></a>
         </p>
-        <a href="#/admin" className="foot-admin">Admin login</a>
+        <div className="foot-links">
+          <button type="button" className="link-btn" onClick={() => setShowPolicy(true)}>Privacy Policy</button>
+          <a href="#/admin" className="foot-admin">Admin login</a>
+        </div>
+        <PrivacyPolicy open={showPolicy} onClose={() => setShowPolicy(false)} />
       </div>
     </footer>
   );
