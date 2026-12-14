@@ -27,8 +27,8 @@ function Site() {
       <Nav />
       <main>
         <Hero />
-        <Services />
         <Contact />
+        <Services />
         <About />
       </main>
       <Footer />
